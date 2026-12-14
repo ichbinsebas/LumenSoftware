@@ -1,0 +1,137 @@
+/* Lumi · panel de conversación, limitado al módulo del asistente */
+#lumi-chat {
+  --lm-ink:var(--ink,light-dark(#121a37,#eef3ff));
+  --lm-muted:var(--muted-ink,light-dark(#5e6d88,#b4c0d6));
+  --lm-blue:light-dark(var(--accent,#3455ed),#abc4ff);
+  --lm-border:color-mix(in srgb,var(--lm-blue) 8%,var(--line-color,#e2e8f3));
+  --lm-paper:light-dark(#ffffffeb,#192338e8);
+  --lm-tint:color-mix(in srgb,var(--lm-blue) 7%,var(--lm-paper));
+  --lm-effect:light-dark(#348aff23,#617cfd26);
+  --lm-halo:light-dark(#ab88ff20,#9d72ff22);
+  isolation:isolate;
+  container:lumi / inline-size;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  width:100%;
+  color:var(--lm-ink);
+  height:calc(100dvh - 135px);
+  min-height:510px;
+  overflow:hidden;
+  border:1px solid var(--lm-border);
+  border-radius:26px;
+  background:
+    radial-gradient(ellipse at 40% 32%,var(--lm-effect),transparent 49%),
+    radial-gradient(ellipse at 65% 36%,var(--lm-halo),transparent 45%),
+    linear-gradient(165deg,light-dark(#fbfdff,#131e32),light-dark(#f4f6ff,#101827));
+  box-shadow:0 12px 36px #31497706;
+  font:inherit;
+  font-size:14px;
+  line-height:1.55;
+}
+#lumi-chat * {box-sizing:border-box}
+#lumi-chat svg {width:17px;height:17px;flex:none}
+#lumi-chat .lm-top,#lumi-chat .lm-heading,#lumi-chat .lm-controls,#lumi-chat .lm-meta,#lumi-chat .lm-tools,#lumi-chat .lm-quick,#lumi-chat .lm-hint {display:flex;align-items:center;gap:8px;min-width:0}
+#lumi-chat .lm-top {justify-content:space-between;padding:18px clamp(15px,3.5cqw,32px);gap:15px}
+#lumi-chat .lm-heading img {width:46px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 5px var(--lm-effect))}
+#lumi-chat.lm-empty .lm-heading img {display:none}
+#lumi-chat .lm-heading h1 {margin:0;padding:0;font-size:22px;font-weight:650;line-height:1.15;color:inherit;letter-spacing:-.05em}
+#lumi-chat .lm-heading span {font-weight:500;color:var(--lm-muted);font-size:12px;line-height:1.3}
+#lumi-chat .lm-controls {justify-content:flex-end}
+#app #lumi-chat button {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:8px 14px;margin:0;min-width:0;min-height:37px;
+  border:1px solid var(--lm-border);border-radius:100px;
+  background:var(--lm-paper);box-shadow:0 1px 4px #2f4c7805;
+  color:var(--lm-ink);font:inherit;font-size:13px;font-weight:540;letter-spacing:-.015em;
+  line-height:1.3;white-space:normal;
+  cursor:pointer;transition:transform .2s ease,background .2s,border-color .2s,box-shadow .2s;
+}
+#app #lumi-chat button:hover:not(:disabled) {background:var(--lm-tint);border-color:color-mix(in srgb,var(--lm-blue) 30%,var(--lm-border));transform:translateY(-2px);box-shadow:0 4px 10px #344d8512}
+#app #lumi-chat button:active:not(:disabled) {transform:translateY(0)}
+#app #lumi-chat button:disabled {opacity:.57;cursor:default;transform:none}
+#app #lumi-chat button.lm-clear {padding:0;width:37px;color:var(--lm-muted)}
+#app #lumi-chat button.lm-clear:hover:not(:disabled){color:light-dark(#b42943,#ffb3bc)}
+#app #lumi-chat button:focus-visible {outline:2px solid var(--lm-blue);outline-offset:3px}
+#lumi-chat .lm-scroll {min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--lm-border) transparent;padding:0 clamp(16px,4cqw,40px)}
+#lumi-chat .lm-log {margin:auto;max-width:762px;display:flex;flex-direction:column;gap:22px;padding:8px 0 20px;min-height:100%}
+#lumi-chat .lm-welcome {margin:auto;width:100%;text-align:center;max-width:660px}
+#lumi-chat .lm-portrait {position:relative;width:clamp(96px,15vh,156px);aspect-ratio:1;margin:0 auto 18px}
+#lumi-chat .lm-portrait:before {content:"";position:absolute;z-index:-1;inset:22% 10% 5%;border-radius:50%;background:linear-gradient(125deg,#30eeff66,#856eff58);filter:blur(24px)}
+#lumi-chat .lm-portrait:after {content:"";position:absolute;bottom:-2%;left:23%;width:54%;height:8%;background:#3359b32b;border-radius:50%;filter:blur(6px)}
+#lumi-chat .lm-portrait img {display:block;width:100%;height:100%;object-fit:contain;animation:lumiHover 5s ease-in-out infinite}
+@keyframes lumiHover {0%,100% {transform:translateY(0) rotate(-1deg)} 50% {transform:translateY(-6px) rotate(1deg)}}
+#lumi-chat .lm-welcome h2 {margin:0 auto;max-width:100%;font-size:clamp(26px,4.1cqw,42px);letter-spacing:-.058em;font-weight:610;line-height:1.15;color:var(--lm-ink);text-wrap:balance;overflow-wrap:anywhere}
+#lumi-chat .lm-welcome p {margin:12px auto 0;max-width:54ch;font-size:clamp(14px,1.8cqw,16px);letter-spacing:-.018em;line-height:1.55;color:var(--lm-muted);text-wrap:balance}
+#lumi-chat .lm-suggestions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:535px;margin:26px auto 0}
+#app #lumi-chat .lm-suggest {justify-content:space-between;gap:9px;text-align:left;border-radius:16px;padding:11px 14px 11px 11px;background:light-dark(#ffffffad,#1d2944bf);border-color:light-dark(#ffffffea,#354667);box-shadow:0 3px 14px #37394e06}
+#app #lumi-chat .lm-suggest:hover {background:var(--lm-paper);box-shadow:0 7px 18px #3457a211;border-color:var(--lm-border)}
+#lumi-chat .lm-suggest>svg {width:14px;height:14px;opacity:.58}
+#lumi-chat .lm-suggest span:nth-child(2) {flex:1;overflow-wrap:anywhere}
+#lumi-chat .lm-suggest span:first-child {display:grid;place-items:center;background:var(--lm-tint);color:var(--lm-blue);width:33px;aspect-ratio:1;border-radius:10px;flex:none}
+#lumi-chat .lm-suggest:nth-child(2) span:first-child{background:light-dark(#dff6f4,#123b41);color:light-dark(#007c78,#58dfcf)}
+#lumi-chat .lm-suggest:nth-child(3) span:first-child{background:light-dark(#efe9ff,#3b2e57);color:light-dark(#7041c3,#c7abff)}
+#lumi-chat .lm-suggest:nth-child(4) span:first-child{background:light-dark(#ffefdf,#463326);color:light-dark(#ac5a1b,#ffca95)}
+#lumi-chat .lm-message {display:flex;align-items:flex-start;gap:10px;min-width:0}
+#lumi-chat .lm-message img {width:40px;aspect-ratio:1;object-fit:contain;flex:none}
+#lumi-chat .lm-content {min-width:0;max-width:min(90%,640px);display:grid;justify-items:start}
+#lumi-chat .lm-meta {padding-left:2px;margin-bottom:6px;font-size:13px}
+#lumi-chat .lm-meta b {font-weight:630}
+#lumi-chat .lm-meta time {color:var(--lm-muted);font-size:11px;line-height:1.3}
+#lumi-chat .lm-bubble {min-width:0;max-width:100%;border:1px solid var(--lm-border);background:var(--lm-paper);color:var(--lm-ink);padding:14px 18px;border-radius:5px 20px 20px;line-height:1.67;letter-spacing:-.009em;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 4px 18px #2b447207}
+#lumi-chat .lm-mine {justify-content:flex-end}
+#lumi-chat .lm-mine .lm-content {justify-items:end}
+#lumi-chat .lm-mine .lm-bubble,#app #lumi-chat button:is(.lm-send,.lm-primary) {background:linear-gradient(118deg,var(--accent,#3455ed),color-mix(in srgb,var(--accent,#3455ed) 65%,#633ced));border-color:transparent;color:#fff}
+#lumi-chat .lm-mine .lm-bubble {border-radius:20px 5px 20px 20px;padding:11px 17px}
+#lumi-chat .lm-tools {flex-wrap:wrap;margin-top:10px}
+#lumi-chat .lm-tools:empty {display:none}
+#app #lumi-chat .lm-tools button {font-size:12px}
+#app #lumi-chat .lm-tools svg {width:14px;height:14px}
+#lumi-chat .lm-loading {display:flex;gap:4px;align-items:center;min-height:34px;color:var(--lm-muted);font-size:12px}
+#lumi-chat .lm-loading i {width:6px;aspect-ratio:1;background:var(--lm-blue);border-radius:100%;animation:lmBlink 1.1s infinite alternate}
+#lumi-chat .lm-loading i:nth-child(2) {animation-delay:.12s}
+#lumi-chat .lm-loading i:nth-child(3) {animation-delay:.24s;margin-right:5px}
+@keyframes lmBlink {from{opacity:.18}to{opacity:1}}
+#lumi-chat .lm-bottom {padding:12px clamp(15px,4cqw,40px) 16px;width:100%;max-width:842px;margin:auto}
+#lumi-chat .lm-quick {margin:0 0 10px 5px;gap:5px;flex-wrap:wrap}
+#app #lumi-chat .lm-quick button {background:transparent;box-shadow:none;min-height:30px;padding:6px 10px;font-size:12px;border-color:transparent;color:var(--lm-muted)}
+#app #lumi-chat .lm-quick button:hover {background:var(--lm-tint);color:var(--lm-blue)}
+#lumi-chat .lm-quick svg {width:15px;height:15px}
+#lumi-chat .lm-note {font-size:12px;color:light-dark(#8e3419,#ffc98e);margin-bottom:8px}
+#lumi-chat .lm-composer {display:flex;align-items:flex-end;gap:10px;width:100%;padding:12px 12px 12px 21px;border-radius:23px;border:1px solid var(--lm-border);background:var(--lm-paper);box-shadow:0 10px 30px #2c44750b,0 3px 5px #4345bc07;transition:border-color .2s,box-shadow .2s}
+#lumi-chat .lm-composer:focus-within {border-color:color-mix(in srgb,var(--lm-blue) 45%,var(--lm-border));box-shadow:0 0 0 3px var(--lm-effect),0 8px 24px #36489c10}
+#app #lumi-chat .lm-composer textarea {flex:1;box-shadow:none;outline:none;resize:none;min-height:42px;padding:10px 0;margin:0;font:inherit;font-size:15px;line-height:22px;color:var(--lm-ink);letter-spacing:-.012em;width:100%;min-width:0;border:0;border-radius:0;background:transparent;scrollbar-width:thin}
+#lumi-chat textarea::placeholder {color:var(--lm-muted);opacity:.9}
+#app #lumi-chat .lm-send {width:42px;height:42px;padding:0;flex:none;box-shadow:0 5px 13px var(--lm-effect)}
+#lumi-chat .lm-send svg {height:21px;width:21px}
+#lumi-chat .lm-hint {justify-content:center;margin-top:10px;gap:6px;font-size:11px;line-height:1.35;color:var(--lm-muted)}
+#lumi-chat .lm-hint svg {width:13px;height:13px}
+@media (max-height:775px){
+  #lumi-chat .lm-portrait {width:91px;margin-bottom:12px}
+  #lumi-chat .lm-suggestions {margin-top:16px}
+  #lumi-chat .lm-welcome p {margin-top:7px}
+  #lumi-chat .lm-top {padding-block:12px}
+  #lumi-chat .lm-log {padding-block:5px 10px}
+}
+@container lumi (max-width:515px){
+  #lumi-chat .lm-controls {gap:6px}
+  #app #lumi-chat .lm-cal {padding:0;width:37px}
+  #lumi-chat .lm-cal span {display:none}
+  #lumi-chat .lm-heading {gap:6px}
+  #lumi-chat .lm-heading img {width:34px}
+  #lumi-chat .lm-suggestions {gap:8px}
+  #app #lumi-chat .lm-suggest {gap:7px;justify-content:start;flex-direction:column;align-items:flex-start;font-size:12px;padding:11px;border-radius:13px}
+  #lumi-chat .lm-suggest>svg {display:none}
+  #lumi-chat .lm-suggest span:first-child {width:28px}
+  #lumi-chat .lm-message img {width:29px}
+  #lumi-chat .lm-message {gap:6px}
+  #lumi-chat .lm-bubble {padding:11px 14px}
+  #app #lumi-chat .lm-composer textarea {font-size:16px}
+  #lumi-chat .lm-composer {padding:9px 10px 9px 14px;border-radius:18px}
+  #lumi-chat .lm-bottom {padding:8px 12px 12px}
+  #lumi-chat .lm-quick {gap:0;margin-left:0}
+  #app #lumi-chat .lm-quick button {padding:6px;font-size:11px}
+  #lumi-chat .lm-quick svg {display:none}
+}
+@media(max-width:720px){#lumi-chat{height:calc(100dvh - 120px);border-radius:20px}}
+@media(prefers-reduced-motion:reduce){#lumi-chat *,#app #lumi-chat button{animation:none!important;transition:none!important;transform:none!important}}
+

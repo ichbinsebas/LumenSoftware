@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desarrolladores · Lumen</title>
+<link rel="icon" href="/icono.svg">
+<link rel="stylesheet" href="/desarrolladores.css">
+<script defer src="/desarrolladores.js"></script>
+</head>
+<body>
+<header><div class="shell top">
+ <a class="brand" href="/" aria-label="Lumen"><picture><source media="(prefers-color-scheme: dark)" srcset="/lumen-oscuro.png"><img src="/lumen-claro.png" width="106" height="37" alt="Lumen"></picture></a>
+ <span class="brand-tag">Desarrolladores</span>
+ <div class="header-actions">
+ <a href="/" class="quiet" id="back"><i data-icon="back"></i>Volver a Lumen</a>
+ <button class="quiet" id="password-button" hidden><i data-icon="key"></i>Contraseña</button>
+ <button class="quiet" id="lock-button" hidden><i data-icon="lock"></i>Cerrar panel</button>
+ </div>
+</div></header>
+<main>
+<section id="gate">
+ <div class="login-card frame">
+  <div class="emblem"><i data-icon="shield"></i></div>
+  <h1 id="gate-title">Panel de desarrolladores</h1>
+  <p id="gate-hint">Comprobando la instalación…</p>
+  <form id="auth" hidden>
+   <div id="recovery" hidden>
+    <p>En el equipo donde se ejecuta Lumen, abre la carpeta de la aplicación y ejecuta <strong id="recovery-command">RECUPERAR-PANEL.cmd</strong>.</p>
+    <label>Código de recuperación<input id="recovery-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" placeholder="Pega el código de la ventana"></label>
+    <p>Válido durante 10 minutos. Si generas otro, usa el más reciente.</p>
+   </div>
+   <div id="activate" hidden>
+    <p id="where"></p>
+    <label class="pick-file"><i data-icon="file"></i><span id="filename">Elegir llave de activación</span><input type="file" id="keyfile" accept=".txt,text/plain" aria-label="Elegir llave de activación"></label>
+    <details id="manual"><summary>Prefiero pegar el código</summary>
+     <label>Llave de activación<input type="password" maxlength="64" autocomplete="off" id="activation-key"></label>
+    </details>
+   </div>
+   <label><span id="pass-label">Contraseña de desarrolladores</span>
+    <span class="hideable"><input id="dev-secret" type="password" maxlength="128" required autocomplete="current-password"><button type="button" id="reveal">Mostrar</button></span>
+   </label>
+   <label id="repeat-label" hidden>Confirma tu contraseña<input id="repeat" type="password" maxlength="128" autocomplete="new-password"></label>
+   <button class="primary wide" id="submit-auth">Ingresar al panel</button>
+   <button type="button" class="quiet" id="forgot" hidden>Olvidé mi contraseña</button>
+  </form>
+  <p role="status" id="error-login" class="error"></p>
+  <button id="retry" hidden>Volver a intentar</button>
+  <div class="footnote"><i data-icon="server"></i><span id="instance"></span></div>
+ </div>
+</section>
+<section class="shell" id="workspace" hidden>
+ <div class="welcome">
+  <div><p class="overline" id="subtitle"></p><h1>Panel de <em>desarrolladores</em></h1></div>
+  <div class="actions"><button id="refresh" title="Actualizar" aria-label="Actualizar directorio"><i data-icon="reload"></i></button>
+    <button id="new-code" class="primary"><i data-icon="plus"></i>Generar código</button></div>
+ </div>
+ <div id="stats"></div>
+ <div class="tabs" aria-label="Secciones del panel" role="group">
+  <button data-tab="companies" aria-pressed="true"><i data-icon="building"></i>Empresas</button>
+  <button data-tab="codes" aria-pressed="false"><i data-icon="key"></i>Códigos</button>
+  <button data-tab="history" aria-pressed="false"><i data-icon="time"></i>Actividad</button>
+ </div>
+ <p id="notice" role="status" hidden></p>
+ <div id="companies" class="view split">
+  <section class="frame list">
+   <h2>Empresas</h2>
+   <div class="filters"><label class="search"><i data-icon="search"></i><input id="filter-company" type="search" aria-label="Buscar empresa, código o usuario" placeholder="Empresa, código o usuario"></label>
+    <select id="license-filter" aria-label="Estado de la licencia"><option value="">Todas</option><option value="active">Activas</option><option value="blocked">Canceladas</option></select></div>
+   <div id="company-list"></div>
+  </section>
+  <section class="frame detail">
+   <div id="company-detail"></div>
+   <div id="accounts" hidden>
+    <div class="account-head"><h3>Usuarios</h3><span id="count"></span></div>
+    <div class="filters"><label class="search"><i data-icon="search"></i><input id="filter-user" type="search" aria-label="Buscar usuario" placeholder="Buscar por nombre o usuario"></label>
+     <select id="role-filter" aria-label="Perfil"><option value="">Todos los perfiles</option><option value="admin">Admin</option><option value="ventas">Ventas</option></select></div>
+    <div id="members"></div>
+    <p class="hint"><i data-icon="lock"></i>Las contraseñas personales son privadas. Puedes emitir una clave temporal de un solo uso.</p>
+   </div>
+  </section>
+ </div>
+ <section id="codes" class="frame view" hidden>
+  <h2>Códigos pendientes</h2>
+  <p>Usa el código y su clave en «Registrar empresa». Cada invitación permite una sola alta. Si pierdes la clave, revoca la invitación y genera otra.</p>
+  <div id="code-list"></div>
+ </section>
+ <section id="history" class="frame view" hidden>
+  <h2>Actividad reciente</h2><p>Últimos 60 movimientos del panel y renovaciones de contraseña en esta instalación.</p>
+  <div id="log-list"></div>
+ </section>
+ <footer><span id="remaining"></span><a href="/">Volver a Lumen</a></footer>
+</section>
+</main>
+<dialog id="edit" aria-labelledby="dialog-title">
+ <div class="modal-header"><i id="action-icon" data-icon="key"></i><button id="close-dialog" type="button" aria-label="Cerrar ventana"><i data-icon="close"></i></button></div>
+ <h2 id="dialog-title"></h2><p id="description"></p>
+ <form id="action-form" autocomplete="off">
+  <label id="code-label" hidden>Código de empresa <span class="fine">Opcional</span>
+   <input id="code" type="text" minlength="3" maxlength="40" placeholder="Generar automáticamente" autocapitalize="off" spellcheck="false" autocomplete="off">
+  </label>
+  <label id="confirm-label" hidden>Escribe el código de la empresa para confirmar<input id="confirm-code" maxlength="40" autocomplete="off" spellcheck="false"></label>
+  <label>Contraseña de desarrolladores<input id="authorize" type="password" required maxlength="128" autocomplete="off"></label>
+  <label id="next-label" hidden>Nueva contraseña de desarrolladores<input type="password" id="next-secret" maxlength="128" minlength="14" autocomplete="new-password"></label>
+  <label id="again-label" hidden>Repite la nueva contraseña<input type="password" id="next-again" maxlength="128" minlength="14" autocomplete="new-password"></label>
+  <p id="dialog-error" role="alert" class="error"></p>
+  <div class="actions"><button type="button" id="cancel">Volver</button><button id="commit" class="primary">Confirmar</button></div>
+ </form>
+ <div id="receipt" hidden><div id="keys"></div><p id="copied" role="status"></p><button id="done" type="button" class="primary wide">Listo</button></div>
+</dialog>
+</body>
+</html>

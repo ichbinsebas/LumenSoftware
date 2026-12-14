@@ -1,0 +1,236 @@
+[hidden] { display: none !important; }
+:root {
+  color-scheme: light dark;
+  --accent: #2157cb;
+  --accent-dim: #21449b;
+  --button-ink: light-dark(#000,#f4f7ff);
+  --button-primary: light-dark(#e4edff,#2b426a);
+  --button-primary-line: light-dark(#b6c9f1,#4a6492);
+  --button-neutral: light-dark(#eef2f8,#24344c);
+  --button-neutral-line: light-dark(#cdd7e7,#435876);
+  --button-hover-tint: light-dark(#294785,#c6dbff);
+  --focus-ring: light-dark(#345bc1,#9ebeff);
+}
+:root[data-theme="claro"] { color-scheme: light; }
+:root[data-theme="oscuro"] { color-scheme: dark; }
+:root[data-accent="verde"] {
+  --accent: #087659;
+  --accent-dim: #085c49;
+  --button-primary: light-dark(#def3e9,#204539);
+  --button-primary-line: light-dark(#b1d9c5,#497966);
+}
+:root[data-accent="violeta"] {
+  --accent: #7144bc;
+  --accent-dim: #593690;
+  --button-primary: light-dark(#eee7fb,#413357);
+  --button-primary-line: light-dark(#cfbee9,#746192);
+}
+
+.lumen-logo {
+  width: min(100%,156px);
+  aspect-ratio: 1054 / 373;
+  background: var(--logo-claro) center / contain no-repeat;
+}
+:root[data-theme="oscuro"] .lumen-logo { background-image: var(--logo-oscuro); }
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="claro"]) .lumen-logo { background-image: var(--logo-oscuro); }
+}
+.brand { gap: 7px; padding-block: 4px 9px; }
+
+.access { display: grid; grid-template-columns: minmax(340px, 0.95fr) minmax(430px, 1.05fr); min-height: 100dvh; color: light-dark(#172944,#edf2ff); background: light-dark(#fff,#121d2f); }
+.access-brand { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 80px; min-height: 530px; padding: clamp(35px, 7vw, 110px); overflow: hidden; color: light-dark(#152849,#fff); background: radial-gradient(ellipse at 100% 85%,light-dark(#c0d7fc,#264f9f) 0,transparent 54%),linear-gradient(160deg,light-dark(#ecf3ff,#0e234c),light-dark(#dbe7fd,#122e64) 75%); }
+.access-brand::after { content: ''; position: absolute; right: -7%; bottom: -25%; width: 90%; aspect-ratio: 1; border: 1px solid #9cbcff30; border-radius: 40%; box-shadow: 0 0 0 42px #9cbcff18, 0 0 0 85px #9cbcff15, 0 0 0 132px #9cbcff0d; transform: rotate(-26deg); pointer-events: none; }
+.access-brand .lumen-logo { position: relative; z-index: 1; width: min(100%,168px); }
+.access-message { position: relative; z-index: 1; padding-bottom: 25px; }
+.access-display { margin: 14px 0; font-size: clamp(34px, 4.4vw, 72px); font-weight: 660; letter-spacing: -.057em; line-height: 1.03; }
+.access-detail { max-width: 34ch; color: light-dark(#374f72,#dce7ff); font-size: 15px; line-height: 1.6; }
+.access-body { align-self: center; padding: 34px clamp(26px,7vw,112px); }
+.access-inner { width: min(100%, 420px); margin: auto; }
+.access h1 { color: inherit; font-size: clamp(27px, 3vw, 40px); line-height: 1.15; letter-spacing: -.045em; }
+.access .muted, .access label, .access small { color: light-dark(#53647d,#afbfda); }
+#access-intro { margin-top: 9px; }
+#access-installation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 3px;
+  padding: 9px 11px;
+  margin: 14px 0 0;
+  border: 1px solid light-dark(#ccd9ee,#405572);
+  border-radius: 9px;
+  background: light-dark(#f2f6fe,#1d2b42);
+  color: light-dark(#283b60,#e9effa);
+  font-size: 12px;
+}
+#access-installation[data-mode="demo"] {
+  background: light-dark(#fff7e7,#372d20);
+  border-color: light-dark(#eed7a6,#745b33);
+  color: light-dark(#624713,#ffdf9f);
+}
+#access-installation span { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#access-form { display: grid; gap: 12px; margin-top: 26px; }
+#access-form input { width: 100%; min-height: 43px; background: light-dark(#fcfdff,#141f32); color: light-dark(#182b48,#ebf1fb); border-color: light-dark(#d7dfed,#536986); }
+#access-form button { margin-top: 5px; min-height: 44px; }
+#access-form .access-password { position: relative; }
+#access-password-input { padding-inline-end: 88px; }
+#access-form #access-password-toggle {
+  position: absolute;
+  inset-inline-end: 5px;
+  bottom: 5px;
+  min-height: 33px;
+  margin: 0;
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+#code-help, #registration-help { margin-top: -7px; line-height: 1.4; }
+#access-feedback { color: light-dark(#a12732,#ffacac); margin-top: 10px; min-height: 18px; }
+#access-link { margin-top: 10px; }
+#access-link:empty { display: none; }
+
+#app header { gap: 16px; flex-wrap: wrap; }
+.account-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.header-identity { display: grid; max-width: 260px; min-width: 0; margin-right: 7px; text-align: right; overflow-wrap: anywhere; }
+#header-role { font-size: 11px; }
+.account-tools button { min-height: 34px; padding: 7px 11px; border-radius: 10px; }
+.foot { overflow-wrap: anywhere; }
+:is(#access,#app,#modal) button {
+  --control-fill: var(--button-primary);
+  --control-line: var(--button-primary-line);
+  color: var(--button-ink);
+  background: var(--control-fill);
+  border-color: var(--control-line);
+  box-shadow: none;
+  transition: background-color .18s, border-color .18s, transform .18s;
+}
+:is(#access,#app,#modal) button:where(.secondary) {
+  --control-fill: var(--button-neutral);
+  --control-line: var(--button-neutral-line);
+}
+:is(#access,#app,#modal) button:where(.act-save) {
+  --control-fill: light-dark(#e0f3e9,#23463c);
+  --control-line: light-dark(#b6d9c9,#4a7a68);
+}
+:is(#access,#app,#modal) button:where(.act-edit,.act-export,#report-export,#report-print,[onclick*='window.print'],[onclick*='reportAR(']) {
+  --control-fill: light-dark(#f0eafa,#3b3152);
+  --control-line: light-dark(#d4c5ea,#6a5989);
+}
+:is(#access,#app,#modal) button:where(.act-view) {
+  --control-fill: light-dark(#e8f2fd,#263a52);
+  --control-line: light-dark(#c2d6ef,#4b6889);
+}
+:is(#access,#app,#modal) button:where(.danger,.act-danger) {
+  --control-fill: light-dark(#fce9eb,#482a3b);
+  --control-line: light-dark(#eac3ca,#81566c);
+}
+:is(#access,#app,#modal) button:where(:hover:not(:disabled)) {
+  background: color-mix(in srgb,var(--control-fill) 88%,var(--button-hover-tint));
+  box-shadow: none;
+  transform: none;
+  filter: none;
+}
+:is(#access,#app,#modal) button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+#app nav .nav-group {
+  --module-fill: light-dark(#e6efff,#263c5e);
+  --module-line: light-dark(#c8d7f2,#476288);
+  --module-current: light-dark(#d4e3ff,#324e78);
+}
+#app nav .nav-group:has(#toggle-inventory) {
+  --module-fill: light-dark(#edeafd,#383258);
+  --module-line: light-dark(#d7cdf3,#5c5283);
+  --module-current: light-dark(#e1daf8,#493e71);
+}
+#app nav .nav-group:has(#toggle-accounting) {
+  --module-fill: light-dark(#f2eafa,#432d57);
+  --module-line: light-dark(#decaef,#6b5180);
+  --module-current: light-dark(#e8d9f5,#50386a);
+}
+#app nav .nav-group:has(#toggle-banking) {
+  --module-fill: light-dark(#eaf0f6,#2b394d);
+  --module-line: light-dark(#cdd9e8,#4b5d79);
+  --module-current: light-dark(#dce6f3,#3b4d68);
+}
+#app nav button.nav-root:not(.nav-module) {
+  --control-fill: var(--button-neutral);
+  --control-line: var(--button-neutral-line);
+  color: var(--button-ink);
+  background: var(--control-fill);
+  border-color: var(--control-line);
+}
+#app nav button.nav-root:not(.nav-module).active {
+  --control-fill: var(--button-primary);
+  --control-line: var(--button-primary-line);
+  box-shadow: inset 3px 0 0 var(--focus-ring);
+}
+#app nav button.nav-module {
+  color: var(--button-ink);
+  background: var(--module-fill);
+  border-color: var(--module-line);
+  box-shadow: none;
+}
+#app nav button.nav-module:where(:hover,.module-current,[aria-expanded='true']) {
+  background: var(--module-current);
+  border-color: var(--module-line);
+}
+#app nav .nav-children { border-left-color: var(--module-line); }
+#app nav button.nav-child { color: var(--button-ink); background: transparent; }
+#app nav button.nav-child:where(:hover,.active) {
+  color: var(--button-ink);
+  background: var(--module-fill);
+  border-color: var(--module-line);
+  box-shadow: none;
+}
+#app nav button.nav-child.active { box-shadow: inset 3px 0 0 var(--focus-ring); }
+#app nav button.nav-root:not(.nav-module):hover {
+  background: color-mix(in srgb,var(--control-fill) 88%,var(--button-hover-tint));
+}
+#app .card strong, .document-company { color: var(--accent); }
+.document-company { margin-bottom: 7px; max-width: 100%; word-break: break-word; letter-spacing: -.025em; }
+#app-notice { padding: 11px 15px; margin: 12px 24px 0; border-radius: 10px; background: #e5f6ee; color: #126343; }
+#app-notice[data-error="true"] { background: #fff0ef; color: #8f2632; }
+.settings-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; align-items: start; }
+.settings-card { min-width: 0; }
+.settings-card h3 { margin: 0 0 6px; }
+.settings-card .fields { align-items: end; }
+.setting-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.setting-feedback { margin-top: 10px; min-height: 1em; }
+.sales-quote-row { display: grid; grid-template-columns: minmax(150px,2fr) minmax(85px,.6fr) minmax(90px,.75fr) auto; gap: 10px; align-items: end; margin-bottom: 10px; }
+.sales-quote-row output { display: block; margin-top: 6px; font-weight: 650; }
+.sales-quote-row button { justify-self: end; }
+
+#app { --surface: light-dark(#fff,#182437); --base: light-dark(#f5f8fd,#0e192a); --soft: light-dark(#edf2fa,#253651); --line-color: light-dark(#e1e8f4,#354964); --ink: light-dark(#182b48,#ebf1fb); --muted-ink: light-dark(#53647d,#afbfda); --link-color: light-dark(var(--accent-dim),#a9cdff); min-height: 100dvh; color: var(--ink); background: var(--base); }
+#app aside, #app header, #app .card, #app .panel { background: var(--surface); border-color: var(--line-color); color: var(--ink); }
+#app .muted, #app small, #app label, #app .nav-caption { color: var(--muted-ink); }
+#app th, #app td { border-color: var(--line-color); }
+#app th { background: var(--soft); color: var(--muted-ink); }
+:is(#app,#modal) tbody tr:hover { background-color: light-dark(#f4f6fd,#293950); }
+#app .card strong { color: var(--link-color); }
+#app input, #app select, #modal input, #modal select { background: light-dark(#fff,#141f32); color: light-dark(#182b48,#ebf1fb); border-color: light-dark(#d7dfed,#536986); }
+#modal { background: light-dark(#fff,#182437); color: light-dark(#182b48,#ebf1fb); }
+#modal .panel, #modal .invoice-labels, #modal th { background: light-dark(#f4f6fa,#253651); color: light-dark(#53647d,#dce7fa); border-color: light-dark(#e1e8f4,#354964); }
+#modal label, #modal small, #modal .muted, #modal .item-stock { color: light-dark(#53647d,#afbfda); }
+#modal .document-company { color: light-dark(var(--accent),#aacbff); }
+#modal .invoice-error { color: light-dark(#a12732,#ffacac); }
+#modal .invalid-line { background: light-dark(#fff7f5,#4b2933); }
+@media(max-width:820px) {
+  .access { grid-template-columns: 1fr; align-content: start; }
+  .access-brand { min-height: auto; gap: 20px; padding: 21px clamp(26px,7vw,112px); }
+  .access-brand .lumen-logo, .brand .lumen-logo { width: 135px; }
+  .access-message { padding-bottom: 4px; }
+  .access-detail { display: none; }
+  .access-display { margin: 0; font-size: clamp(24px, 5.5vw, 33px); }
+  .access-display br { display: none; }
+  .access-body { padding-top: 25px; padding-bottom: 40px; }
+  .settings-grid { grid-template-columns: 1fr; }
+  .header-identity { text-align: left; }
+}
+@media(max-width:520px) {
+  .account-tools { justify-content: flex-start; }
+  .sales-quote-row { grid-template-columns: 1fr 1fr auto; }
+  .sales-quote-row > label:first-child { grid-column: 1/-1; }
+}
+@media print {
+  #app, #access { display: none !important; }
+  #modal { color-scheme: light; background: white; color: #182b48; }
+}

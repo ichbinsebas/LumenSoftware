@@ -1,0 +1,31 @@
+LUMEN   /   PANEL DE DESARROLLADORES
+
+Primer acceso
+1. Abre INICIAR-LUMEN.cmd en la carpeta que usas normalmente.
+2. En la pantalla de ingreso, selecciona Desarrolladores. También puedes abrir el panel desde Mi perfil si tienes el rol Admin. Su dirección termina en /desarrolladores.
+3. Pulsa Elegir llave de activación. Abre la carpeta datos de tu instalación y selecciona ACTIVAR-PANEL.txt. En la instalación habitual se encuentra en Descargas → lumen → datos. También puedes pegar su contenido en el formulario. Mantén el archivo en privado.
+4. Crea y confirma una contraseña exclusiva de al menos 14 caracteres. Pulsa Activar y entrar. Guarda la contraseña en tu gestor de contraseñas. La llave de activación deja de funcionar cuando terminas.
+
+Accesos posteriores
+Ingresa con la contraseña del panel. Se solicita de nuevo al autorizar cambios. El botón Contraseña permite reemplazarla y cierra las sesiones de desarrolladores. Cada sesión dura 15 minutos como máximo. Usa Cerrar panel al terminar.
+
+Si olvidas la contraseña del panel
+En Desarrolladores, pulsa Olvidé mi contraseña. En el equipo donde se ejecuta Lumen, abre RECUPERAR-PANEL.cmd en la carpeta de la aplicación. Copia el código que aparece en la consola y pégalo en la web. Crea y confirma una contraseña nueva de al menos 14 caracteres. Pulsa Guardar nueva contraseña y vuelve a ingresar. Cierra la consola. El código vence en 10 minutos, se usa una vez y queda invalidado si generas otro o cambias la contraseña. La llave inicial de activación ya no sirve para recuperar el acceso.
+
+Protege el acceso a tu sesión de Windows y a la carpeta de datos. Quien tenga permiso para modificar esa base puede generar un código. Para la base separada de compras de prueba, ejecuta RECUPERAR-PANEL.cmd --demo desde una consola de esa carpeta.
+
+Empresas y usuarios
+Busca por empresa, código, nombre de la persona o usuario. Selecciona la empresa para revisar el estado de la licencia y las cuentas. Puedes filtrar por rol. El botón Actualizar directorio vuelve a consultar los datos. En Actividad aparecen los últimos 60 movimientos.
+
+Códigos de empresa
+En Generar código, deja vacío el campo opcional para obtener un identificador automático o escribe el tuyo. Guarda el código y la clave de registro que aparece una sola vez. Entrégalos de forma privada a quien registrará la empresa desde Registrar empresa. Cada invitación se usa una sola vez. En Códigos puedes revocar invitaciones pendientes y emitir otras si pierdes una clave.
+
+Restablecer una contraseña
+Las contraseñas personales se guardan como verificadores de una sola vía y no son visibles. Selecciona la cuenta activa en Empresas y pulsa Restablecer. Revisa el nombre, el usuario y la empresa antes de confirmar. La contraseña anterior deja de funcionar y se cierran las sesiones de ese usuario.
+Entrega la clave temporal a su titular por un canal privado. Tiene 30 minutos para ingresar en la pantalla normal con su código de empresa, usuario y clave temporal. Allí deberá crear su nueva contraseña de 10 caracteres como mínimo y volver a ingresar. Si vence o se pierde la clave temporal, genera otra.
+
+Licencias
+Cancelar licencia pide el código de la empresa y tu contraseña del panel. Bloquea el ingreso, invalida las sesiones de esa empresa y conserva sus datos. Reactivar licencia vuelve a permitir el acceso. Si una cuenta esperaba el cambio de contraseña, emite otra clave temporal tras reactivar la licencia.
+
+Alcance y copias
+Este panel administra las empresas de la base de datos de esta instalación. Las demás copias de Lumen y las suscripciones o cobros externos son independientes. La versión de compras de prueba tiene su propio panel. Un ZIP nuevo inicia una base vacía y crea su propia llave. Protege la carpeta datos y los respaldos, que contienen información privada.

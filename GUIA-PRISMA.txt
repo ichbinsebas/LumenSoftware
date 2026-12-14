@@ -1,0 +1,31 @@
+LUMEN PRISMA
+Guía de inicio para Windows
+
+Tu empresa
+Abre INICIAR-LUMEN.cmd en tu instalación habitual. Usa tu código de empresa, tu usuario y tu contraseña de siempre. Si eliges empezar desde una copia nueva, extrae todo el ZIP antes de abrirlo. Esa copia comienza vacía y requiere Node.js 24 o posterior. La guía LEEME.md explica cómo registrar empresas.
+
+Primeros pasos
+• Busca módulos, artículos, facturas y acciones con Ctrl + K.
+• Usa Crear para preparar una venta, cotización, tarea o evento. Los administradores también pueden dar de alta productos, vendedores y clientes.
+• En Inicio puedes comparar las ventas de 7, 14 o 30 días con el período anterior. Abre cualquier fecha de la semana para revisar tus pendientes.
+• La ficha de usuario en la parte inferior del menú abre Mi perfil. Ahí puedes cambiar el tema, el color, la vista inicial y la mascota.
+
+Habla con Lumi
+Haz clic en la mascota, entra en Lumi o escribe desde Inicio. Prueba estas preguntas.
+«Organiza mi día»
+«¿Cuánto vendí hoy?» y después «¿Y ayer?»
+«¿Qué productos debo reponer?»
+«¿Cómo hago una factura?»
+«Recuérdame revisar el inventario mañana a las 9»
+«Agenda una reunión con mi equipo el lunes a las 3 de la tarde»
+
+Revisa el título, la fecha y la hora antes de confirmar. El chat puede crear y completar actividades personales. Puedes cambiar o borrar actividades desde Calendario. Lumi consulta la información de los módulos que puedes ver. Los accesos al sistema te permiten revisar una operación antes de ejecutarla. Los avisos dentro de la app muestran pendientes, vencimientos y productos con existencias bajas. No se envían mensajes externos.
+
+Tu calendario y tu privacidad
+El calendario es interno y personal. Incluye vencimientos de cobro y pago si el rol y el plan lo permiten. Usa la fecha y hora del dispositivo. Lumi clasifica preguntas en español mediante un modelo local de similitud y ejecuta consultas predefinidas. Puede necesitar que reformules una petición. No requiere una clave de API. Si el navegador ya dispone de un modelo de lenguaje local compatible, Mi perfil ofrece la opción de activarlo para preguntas abiertas. Las respuestas de ese modelo son orientativas y no realizan acciones.
+
+Se conservan las últimas 100 intervenciones del chat por usuario, empresa, rol y plan. El icono de papelera permite borrar la conversación. Las actividades se guardan por usuario y empresa. El archivo JSON de la empresa incluye sus operaciones. Para respaldar también cuentas, conversaciones y calendario, cierra el servidor con Ctrl+C y guarda una copia privada de la carpeta datos completa.
+
+Lumi en tu pantalla
+Arrastra la mascota dentro de la app o usa las flechas cuando esté seleccionada. La cruz la oculta. Puedes recuperarla desde Mi perfil.
+Para tenerla además sobre las ventanas de Windows, cierra primero la consola de Lumen y ejecuta INICIAR-LUMEN-CON-LUMI.cmd. Haz clic para abrir el chat. El botón derecho abre el calendario y las opciones de movimiento o cierre. La mascota termina al cerrar el servidor. Este modo requiere Windows con .NET Framework y WPF. El iniciador compila el archivo mascota.cs en una carpeta temporal del usuario. La interfaz del navegador funciona también sin este complemento.
