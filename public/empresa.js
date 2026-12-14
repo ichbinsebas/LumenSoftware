@@ -12,8 +12,18 @@ const lumen = {
       options.method = 'POST';
       options.body = JSON.stringify(input);
     }
-    const response = await fetch(`/api/${path}`, options);
-    const result = await response.json();
+    let response, result;
+    try {
+      response = await fetch(`/api/${path}`, options);
+      if (!response.headers.get('content-type')?.includes('application/json')) throw Error();
+      result = await response.json();
+      if (!result || typeof result !== 'object' || Array.isArray(result) ||
+          (path === 'session' && response.ok && !Object.hasOwn(result,'session'))) throw Error();
+    } catch {
+      throw Error(response?.status === 404
+        ? 'El servidor de Lumen no está configurado en esta dirección. Contacta al administrador.'
+        : 'No se pudo conectar con Lumen. Comprueba tu conexión y vuelve a intentarlo.');
+    }
     if (!response.ok) {
       const error = Object.assign(new Error(result.error), {status: response.status});
       if (error.status === 401 && this.session) {
@@ -87,7 +97,7 @@ function showInstallation(installation) {
     document.getElementById('access-intro').after(identity);
   }
   const mode = installation?.mode;
-  const type = mode === 'demo' ? 'Demo de compras' : mode === 'habitual' ? 'Instalación habitual' : 'Servidor LUMEN';
+  const type = mode === 'cloud' ? 'Cloudflare' : mode === 'demo' ? 'Demo de compras' : mode === 'habitual' ? 'Instalación habitual' : 'Servidor LUMEN';
   const label = typeof installation?.label === 'string' ? installation.label.trim() : '';
   const origin = installation?.origin === location.origin ? installation.origin : location.origin;
   identity.dataset.mode = mode || '';
@@ -286,6 +296,9 @@ async function boot() {
   } catch (error) {
     document.getElementById('access-title').textContent = 'Conexión con LUMEN';
     feedback.textContent = error.message;
+    const retry = document.getElementById('access-link');
+    retry.textContent = 'Volver a intentar';
+    retry.onclick = () => location.reload();
   }
 }
 

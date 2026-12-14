@@ -1,0 +1,11 @@
+*.sqlite*
+*.db*
+*.txt
+*.pem
+*.key
+*.mjs
+*.cmd
+datos/
+.env*
+.dev.vars*
+

@@ -1,10 +1,7 @@
-import { randomBytes, createHash, createHmac, scrypt, timingSafeEqual } from 'node:crypto';
-import { promisify } from 'node:util';
-import { dirname, basename, join } from 'node:path';
-import { existsSync, writeFileSync, readFileSync, lstatSync } from 'node:fs';
+import { randomBytes, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { credentialsId, Problem } from './domain.mjs';
 
-const derive = promisify(scrypt);
+import { Buffer } from 'node:buffer';
 const kdf = { N:32768, r:8, p:3, maxmem:64*1024*1024 };
 const digest = value=>createHash('sha256').update(value).digest('hex');
 const equal = (a,b)=>typeof a==='string' && typeof b==='string' && a.length===64 && b.length===64 &&
@@ -15,19 +12,19 @@ const ttl = 15*60000;
 const resetTtl = 30*60000;
 const stale = 'Los datos cambiaron. Actualiza el panel y vuelve a intentarlo.';
 
-async function protect(secret) {
+async function protect(secret,derive) {
   guard(typeof secret==='string'&&secret.trim().length>=14&&Buffer.byteLength(secret)<=128,400,
     'Elige una contraseña de al menos 14 caracteres y hasta 128 bytes.');
   const salt=randomBytes(16).toString('hex');
   return salt+':'+(await derive(secret,salt,32,kdf)).toString('hex');
 }
-async function matches(secret,hash) {
+async function matches(secret,hash,derive) {
   if(!hash||typeof secret!=='string'||Buffer.byteLength(secret)>128)return false;
   const [salt,stored]=hash.split(':');
   return equal(stored,(await derive(secret,salt,32,kdf)).toString('hex'));
 }
 
-export function setupDevelopers(db,{tx,body,send,hashPassword,mode,installationLabel}){
+export function setupDevelopers(db,{tx,body,send,hashPassword,mode,installationLabel,derive,cloud,initLocal}){
   db.exec(`
     CREATE TABLE IF NOT EXISTS developer_gate (
       id INTEGER PRIMARY KEY CHECK(id=1), hash TEXT, activation TEXT,
@@ -53,30 +50,10 @@ export function setupDevelopers(db,{tx,body,send,hashPassword,mode,installationL
     BEGIN DELETE FROM user_resets WHERE user=OLD.id; END;
   `);
   const gate=()=>db.prepare('SELECT hash,activation FROM developer_gate WHERE id=1').get();
-  const file=db.prepare("PRAGMA database_list").all().find(x=>x.name==='main').file;
-  const filename=basename(file)==='lumen.sqlite'?'ACTIVAR-PANEL.txt':basename(file)+'.activar-panel.txt';
-  const keyPath=join(dirname(file),filename);
-  // La llave solo se crea en la carpeta privada de la base. El sitio nunca la sirve.
-  function initGate(){
-    if(!file||gate()?.hash)return;
-    tx(()=>{
-      const g=gate();
-      if(g?.hash)return;
-      if(existsSync(keyPath)){
-        const stat=lstatSync(keyPath);
-        guard(stat.isFile()&&!stat.isSymbolicLink()&&stat.size<=100,409,'Revisa el archivo de activación.');
-        const key=readFileSync(keyPath,'utf8').trim();
-        if(g&&equal(digest(key),g.activation))return;
-        throw new Problem(409,'Ya existe una llave de otra instalación. Resguárdala con su base anterior y reinicia Lumen.');
-      }
-      const key=random();
-      writeFileSync(keyPath,key+'\r\n',{mode:0o600,flag:'wx'});
-      db.prepare(`INSERT INTO developer_gate(id,activation) VALUES(1,?)
-        ON CONFLICT(id) DO UPDATE SET activation=excluded.activation WHERE hash IS NULL`).run(digest(key));
-    });
-  }
-  try{initGate()}catch{console.warn('No se pudo preparar la llave de desarrolladores. Revisa los permisos de la carpeta de datos.')}
-  const sessions=new Map(),attempts=new Map(),revisionKey=randomBytes(32);
+  const {filename,available}=cloud
+    ? cloud.configure(db,gate)
+    : initLocal({gate,digest,equal,guard,random});
+  const sessions=cloud?.sessions??new Map(),attempts=new Map(),revisionKey=cloud?.revisionKey??randomBytes(32);
   const stamp=values=>createHmac('sha256',revisionKey).update(JSON.stringify(values)).digest('hex');
   const accountMark=u=>stamp([u.id,u.company,u.username,u.hash,u.role,u.active]);
   const keyMark=k=>stamp([k.code,k.digest]);
@@ -94,7 +71,7 @@ export function setupDevelopers(db,{tx,body,send,hashPassword,mode,installationL
   function registerSession(hash){
     const token=random(),id=digest(token),expires=Date.now()+ttl;
     sessions.set(id,{hash,expires});
-    setTimeout(()=>sessions.delete(id),ttl).unref();
+    if(!cloud)setTimeout(()=>sessions.delete(id),ttl).unref();
     return {token,ttl};
   }
   function authorized(id){
@@ -193,19 +170,19 @@ export function setupDevelopers(db,{tx,body,send,hashPassword,mode,installationL
     const addr=req.socket.remoteAddress;
     if(req.method==='GET'&&route==='estado'){
       const g=gate();
-      return send(res,{configured:!!g?.hash,ready:!!g?.hash||!!g?.activation&&existsSync(keyPath),filename,mode,label:installationLabel})
+      return send(res,{configured:!!g?.hash,ready:!!g?.hash||!!g?.activation&&available(),filename,mode,label:installationLabel})
     }
     if(req.method==='POST'&&route==='recuperar'){
       attempt(addr);
       const input=await body(req,2048);
       const code=typeof input.code==='string'?input.code.replace(/[\s-]/g,'').toUpperCase():'';
-      const invalid='Código inválido, vencido o ya utilizado. Genera otro en el equipo de Lumen.';
+      const invalid=cloud?'Código inválido, vencido o ya utilizado.':'Código inválido, vencido o ya utilizado. Genera otro en el equipo de Lumen.';
       const ticket=digest(code),previous=gate()?.hash;
       guard(previous&&/^[A-F0-9]{32}$/.test(code)&&equal(ticket,
         db.prepare('SELECT digest FROM developer_recovery WHERE expires>?').get(Date.now())?.digest),403,invalid);
       guard(typeof input.secret==='string'&&input.secret.replace(/[\s-]/g,'').toUpperCase()!==code,400,'Usa una contraseña distinta del código.');
-      const hash=await protect(input.secret);
-      guard(!await matches(input.secret,previous),400,'Elige una contraseña distinta de la anterior.');
+      const hash=await protect(input.secret,derive);
+      guard(!await matches(input.secret,previous,derive),400,'Elige una contraseña distinta de la anterior.');
       tx(()=>{
         guard(db.prepare('DELETE FROM developer_recovery WHERE digest=? AND expires>?').run(ticket,Date.now()).changes===1,403,invalid);
         guard(db.prepare('UPDATE developer_gate SET hash=? WHERE id=1 AND hash=?').run(hash,previous).changes===1,409,stale);
@@ -223,14 +200,14 @@ export function setupDevelopers(db,{tx,body,send,hashPassword,mode,installationL
         guard(g?.activation,409,'El panel ya está configurado o la llave no está disponible.');
         guard(typeof input.key==='string'&&equal(digest(input.key.trim()),g.activation),403,'La llave de activación no corresponde a esta instalación.');
         guard(input.secret!==input.key.trim(),400,'Elige una contraseña diferente de la llave de activación.');
-        hash=await protect(input.secret);
+        hash=await protect(input.secret,derive);
         tx(()=>{
           guard(db.prepare('UPDATE developer_gate SET hash=?,activation=NULL WHERE id=1 AND activation=? AND hash IS NULL').run(hash,g.activation).changes===1,409,stale);
           log('Panel activado')
         })
       }else{
         hash=gate()?.hash;
-        guard(await matches(input.secret,hash)&&gate()?.hash===hash,403,'Contraseña de desarrolladores incorrecta.');
+        guard(await matches(input.secret,hash,derive)&&gate()?.hash===hash,403,'Contraseña de desarrolladores incorrecta.');
         log('Acceso al panel')
       }
       attempts.delete(addr);
@@ -244,9 +221,9 @@ export function setupDevelopers(db,{tx,body,send,hashPassword,mode,installationL
     const input=await body(req,2048);
     const current=authorized(id);
     attempt(addr);
-    guard(await matches(input.secret,current.hash),403,'Confirma tu contraseña de desarrolladores.');
+    guard(await matches(input.secret,current.hash,derive),403,'Confirma tu contraseña de desarrolladores.');
     attempts.delete(addr);
-    const hash=route==='restablecer'?await hashPassword(random()):route==='clave'?await protect(input.next):null;
+    const hash=route==='restablecer'?await hashPassword(random()):route==='clave'?await protect(input.next,derive):null;
     const data=tx(()=>{
       authorized(id);
       if(route==='codigo')return issueCode(input);

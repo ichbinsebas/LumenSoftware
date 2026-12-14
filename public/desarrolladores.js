@@ -88,7 +88,7 @@ function gateState(recover=false){
  $('repeat-label').hidden=login;
  $('repeat').required=!login;
  $('gate-title').textContent=configured?'Acceso de desarrolladores':'Activa tu panel';
- $('gate-hint').textContent=configured?'Ingresa la contraseña privada de esta instalación.':'Elige tu contraseña de desarrolladores. La llave local se usa una sola vez.';
+ $('gate-hint').textContent=configured?'Ingresa la contraseña privada de esta instalación.':'Elige tu contraseña de desarrolladores. La llave de activación se usa una sola vez.';
  $('pass-label').textContent=configured?'Contraseña de desarrolladores':'Contraseña nueva · mínimo 14 caracteres';
  $('dev-secret').minLength=configured?1:14;$('dev-secret').autocomplete=configured?'current-password':'new-password';
  $('submit-auth').textContent=configured?'Ingresar al panel':'Activar y entrar';
@@ -115,7 +115,14 @@ async function prepare(){
   $('instance').textContent=instance;
   $('where').replaceChildren('Selecciona ',el('strong','',state.filename),' en la carpeta ',el('strong','','datos'),' de esta instalación.');
   configured=state.configured;gateState();
-  $('recovery-command').textContent=state.mode==='demo'?'RECUPERAR-PANEL.cmd --demo':'RECUPERAR-PANEL.cmd';
+  if(state.mode!=='cloud')$('recovery-command').textContent=state.mode==='demo'?'RECUPERAR-PANEL.cmd --demo':'RECUPERAR-PANEL.cmd';
+  if(state.mode==='cloud'){
+   instance=state.label+' · Cloudflare';
+   $('instance').textContent=instance;
+   $('where').replaceChildren('Selecciona tu archivo privado ',el('strong','',state.filename),'. La llave de la versión de escritorio no funciona aquí.');
+   $('recovery').firstElementChild.textContent='El propietario del Worker debe configurar un nuevo secreto LUMEN_RECOVERY_CODE de 32 caracteres hexadecimales en Cloudflare. Ingresa aquí ese código privado.';
+   if(!state.ready)throw Error('Configura la activación del panel en Cloudflare.');
+  }
   if(configured&&location.hash==='#recuperar')gateState(true);
   if(!state.ready)throw Error('La llave local no está disponible. Revisa la carpeta de datos en el equipo donde se ejecuta Lumen y reinicia el servidor.');
   $('auth').hidden=false

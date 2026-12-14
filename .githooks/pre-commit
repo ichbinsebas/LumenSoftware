@@ -1,0 +1,7 @@
+#!/bin/sh
+# Block additions and modifications, including files that were already tracked.
+if git diff --cached --name-only --no-renames --diff-filter=AMT | grep -Eiq '(^|/)(datos/|respaldo-[^/]*/|ACTIVAR-PANEL\.txt$|LUMEN-CLOUD-ACTIVAR\.txt$|.*\.activar-panel\.txt$|.*\.sqlite[^/]*$|.*\.db(-[^/]*)?$|.*\.(pem|key)$|\.env[^/]*$|\.dev\.vars[^/]*$)'; then
+  echo 'Lumen: retira datos privados y llaves del área de preparación de Git.' >&2
+  exit 1
+fi
+

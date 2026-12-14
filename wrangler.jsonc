@@ -1,0 +1,35 @@
+{
+  "name": "lumensoftware",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LUMEN",
+        "class_name": "LumenStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "lumen-sql-v1",
+      "new_sqlite_classes": [
+        "LumenStore"
+      ]
+    }
+  ],
+  "vars": {
+    "LUMEN_ACTIVATION_SHA256": "6fa3015ba47af3125f7863626740a3015aea259606acdbf5e61ffaf5153d02a1"
+  }
+}
